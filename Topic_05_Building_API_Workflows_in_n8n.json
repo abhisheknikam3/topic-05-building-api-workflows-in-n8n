@@ -1,53 +1,55 @@
 {
-  "name": "N8N API Chaining Workflow",
+  "name": "Topic 5 - N8N API Chaining Workflow",
   "nodes": [
     {
       "parameters": {},
-      "id": "e5a05001-0001-4000-8000-000000000001",
+      "id": "be1d896c-1754-4bd5-82fc-29c8440c4cfb",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        160,
-        300
+        0,
+        0
       ]
     },
     {
       "parameters": {
-        "mode": "manual",
-        "fields": {
-          "values": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "b1679e9a-def4-4202-945d-ddc37d3aa1c4",
               "name": "username",
-              "stringValue": "Alice"
+              "value": "Alice",
+              "type": "string"
             },
             {
+              "id": "75fb7679-4f41-42f4-ab1d-baff9f584709",
               "name": "department",
-              "stringValue": "Engineering"
+              "value": "Engineering",
+              "type": "string"
             }
           ]
         },
         "options": {}
       },
-      "id": "e5a05001-0002-4000-8000-000000000002",
+      "id": "14c064f5-c604-43db-8e77-885fb3d30ce5",
       "name": "Set Base User",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        380,
-        300
+        224,
+        0
       ]
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "https://postman-echo.com/headers",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "X-Transaction-Time",
-              "value": "={{ $now.toISOString() }}"
+              "value": "={{ $now }}"
             },
             {
               "name": "X-User-Dept",
@@ -57,13 +59,13 @@
         },
         "options": {}
       },
-      "id": "e5a05001-0003-4000-8000-000000000003",
+      "id": "83825790-0477-4b01-85e3-547a8e5f2861",
       "name": "Postman Echo Headers",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        600,
-        300
+        448,
+        0
       ]
     },
     {
@@ -75,46 +77,52 @@
         "jsonBody": "={\n  \"title\": \"Log entry for {{ $('Set Base User').item.json.username }}\",\n  \"body\": \"User-Agent utilized was {{ $json.headers['user-agent'] }}\",\n  \"timestamp\": \"{{ $now.minus({ hours: 1 }).toFormat('yyyy-MM-dd HH:mm:ss') }}\"\n}",
         "options": {}
       },
-      "id": "e5a05001-0004-4000-8000-000000000004",
+      "id": "d5c4e3c1-bc7c-4d3b-bf0f-49249bf7845e",
       "name": "Create Log Entry",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        820,
-        300
+        672,
+        0
       ]
     },
     {
       "parameters": {
-        "mode": "manual",
-        "fields": {
-          "values": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "308555e7-112d-40af-bc4f-ed1d6693ae4f",
               "name": "executionId",
-              "stringValue": "={{ $execution.id || 'exec-559102' }}"
+              "value": "={{ $execution.id }}",
+              "type": "number"
             },
             {
-              "name": "workflowId",
-              "stringValue": "={{ $workflow.id || 'wf-chaining-005' }}"
-            },
-            {
+              "id": "84ca0dec-d623-4420-a675-ad47356bbeb3",
               "name": "finalLogTitle",
-              "stringValue": "={{ $json.title }}"
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "8447a5bc-28a5-4d55-ae1d-12928a7f83b1",
+              "name": "workflowId",
+              "value": "={{ $workflow.id }}",
+              "type": "string"
             }
           ]
         },
         "options": {}
       },
-      "id": "e5a05001-0005-4000-8000-000000000005",
+      "id": "1341ef20-f8df-4f1a-9935-2b2caac68d6e",
       "name": "Output Metadata",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1040,
-        300
+        880,
+        0
       ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Manual Trigger": {
       "main": [
@@ -161,47 +169,16 @@
       ]
     }
   },
-  "pinData": {
-    "Set Base User": [
-      {
-        "json": {
-          "username": "Alice",
-          "department": "Engineering"
-        }
-      }
-    ],
-    "Postman Echo Headers": [
-      {
-        "json": {
-          "headers": {
-            "host": "postman-echo.com",
-            "user-agent": "axios/1.7.4",
-            "x-user-dept": "Engineering",
-            "x-transaction-time": "2026-11-26T10:50:00.000Z",
-            "accept-encoding": "gzip, br",
-            "x-forwarded-proto": "https"
-          }
-        }
-      }
-    ],
-    "Create Log Entry": [
-      {
-        "json": {
-          "title": "Log entry for Alice",
-          "body": "User-Agent utilized was axios/1.7.4",
-          "timestamp": "2026-11-26 09:50:00",
-          "id": 101
-        }
-      }
-    ],
-    "Output Metadata": [
-      {
-        "json": {
-          "executionId": "exec-559102",
-          "workflowId": "wf-chaining-005",
-          "finalLogTitle": "Log entry for Alice"
-        }
-      }
-    ]
-  }
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5eed7bac-608b-4ec8-9ab7-b84da629ba61",
+  "meta": {
+    "instanceId": "a03c7678428ef19ededbf912f16f7d5798ec7b9ab4c17f2a2def6a9e791e7215"
+  },
+  "nodeGroups": [],
+  "id": "ZHNjpgmiYxy5CyrR",
+  "tags": []
 }
